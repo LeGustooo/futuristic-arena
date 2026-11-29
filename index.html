@@ -179,6 +179,7 @@ const BN_={fw:'Vorwärts',bk:'Zurück',lf:'Links',rt:'Rechts',jump:'Springen',pu
 const DEF_H={joy:[.14,.8],bP:[.9,.64],bW:[.77,.8],bJ:[.92,.82],bC:[.77,.58],bX:[.93,.2],bS:[.9,.46],bK:[.79,.43],bB:[.66,.62],bD:[.64,.8],bN:[.66,.44],bT:[.55,.7],top:[.17,.12],on:[.8,.07],perf:[.8,.14]};
 const DF=[{sp:4,yl:3,wf:.45,sp2:.5,lead:0,pc:.9,wcd:1.4,dodge:0},{sp:5.2,yl:6,wf:.9,sp2:.25,lead:0,pc:.6,wcd:1.1,dodge:0},
  {sp:6.2,yl:9,wf:1.5,sp2:.1,lead:1,pc:.45,wcd:.9,dodge:.3},{sp:7,yl:14,wf:2.4,sp2:.03,lead:1,pc:.35,wcd:.7,dodge:.9}];
+const DEF_SRV='ws://woody-builder.tun.ply.gg:24041';
 let CFG={skin:{suit:PAL.suit[0],tone:PAL.tone[0],hair:PAL.hair[0],glow:PAL.glow[0],vis:3,sty:2,hat:0,body:0,v:2,pant:0x2b3040,shoe:0xf4f1ea,eye:0x1c1612,sz:100,hst:0,nc:0xffffff,bomb:null,trail:null,bk:0,fc:0,hd:100,capec:null},binds:{...DEF_B},pb:{...DEF_PB},hud:{},bs:1,name:'',bots:3,diff:1,map:0};
 try{const s=JSON.parse(localStorage.getItem('arena3')||'{}');Object.assign(CFG,s);CFG.binds={...DEF_B,...(s.binds||{})};CFG.skin={...CFG.skin,...(s.skin||{})};CFG.hud=s.hud||{};CFG.pb={...DEF_PB,...(s.pb||{})};CFG.cross={shape:0,size:30,th:2,gap:6,op:100,col:'#00e5ff',rot:0,ol:0,dot:0,ds:2,dyn:0,hc:null,oc:'#000000',...(s.cross||{})}}catch(e){}
 if(!CFG.cross)CFG.cross={shape:0,size:30,th:2,gap:6,op:100,col:'#00e5ff',rot:0,ol:0,dot:0,ds:2,dyn:0,hc:null,oc:'#000000'};
@@ -982,7 +983,7 @@ function resolveJoin(){const raw=($('gs').value.trim()||$('cd').value.trim());if
  if(g)return joinPick(g.c,g.n);
  const c=cleanCode(raw);if(c.length>=3&&/^[a-z0-9-]+$/i.test(raw))return joinPick(c,c.toUpperCase());say(A('gnone'),3000)}
 $('gjoin').onclick=resolveJoin;$('cd').addEventListener('input',groupLink);$('dice').addEventListener('click',()=>setTimeout(groupLink,0));$('cd').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();resolveJoin()}});
-$('srv').value=CFG.server||'';$('srv').onchange=()=>{CFG.server=$('srv').value.trim();save();if(DIR&&DIR.close)DIR.close();DIR=null;DL=[];dirEnsure();gresUI();say(A('srvOk'),2500)};
+$('srv').value=CFG.server||DEF_SRV;$('srv').onchange=()=>{CFG.server=$('srv').value.trim();save();if(DIR&&DIR.close)DIR.close();DIR=null;DL=[];dirEnsure();gresUI();say(A('srvOk'),2500)};
 $('gn').oninput=()=>{CFG.gname=$('gn').value.trim().slice(0,20);save()};$('gs').oninput=gresUI;$('gsb').onclick=()=>{dirEnsure();gresUI()};
 $('gs').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();resolveJoin()}});
 $('ginvb').onclick=()=>{const c=curCode();if(!c){say(A('notIn'));return}copyTxt(A('ginvT')+(CFG.gname?' '+CFG.gname:'')+'\nCode: '+c.toUpperCase()+'\n'+linkBase()+'#'+c,'linkOk',c)};
@@ -990,7 +991,7 @@ $('cd').addEventListener('paste',e=>{const t=(e.clipboardData&&e.clipboardData.g
 setInterval(()=>{const w=started&&room&&isCr&&CODE&&CFG.gname&&CFG.gmode==='priv'&&room.connected&&room.connected();
  if(w){dirEnsure();DIR.pub&&DIR.pub(CODE,{c:CODE,n:CFG.gname,p:remotes.size+1,m:mapI,t:Date.now()});dirPubC=CODE}else if(dirPubC&&DIR){DIR.pub&&DIR.pub(dirPubC,null);dirPubC=''}},10000);
 addEventListener('pagehide',()=>{if(dirPubC&&DIR&&DIR.pub)DIR.pub(dirPubC,null)});
-function srvUrl(){let s=(CFG.server||'').trim();if(!s&&/^https?:$/.test(location.protocol)&&!/claude\.|claudeusercontent|anthropic/i.test(location.hostname))s=location.origin;if(!s)return'';s=s.replace(/\/+$/,'');
+function srvUrl(){let s=(CFG.server||DEF_SRV).trim();if(!s&&/^https?:$/.test(location.protocol)&&!/claude\.|claudeusercontent|anthropic/i.test(location.hostname))s=location.origin;if(!s)return'';s=s.replace(/\/+$/,'');
  if(/^https?:\/\//i.test(s))s=s.replace(/^http/i,'ws');else if(!/^wss?:\/\//i.test(s))s=(/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|[^.:\/]+\.local)/i.test(s)?'ws://':'wss://')+s;return s}
 const linkBase=()=>{const u=srvUrl();return u?u.replace(/^ws/,'http')+'/':LINK_BASE};
 function srvRoom(code,url){
