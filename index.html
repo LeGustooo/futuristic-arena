@@ -179,7 +179,7 @@ const BN_={fw:'Vorwärts',bk:'Zurück',lf:'Links',rt:'Rechts',jump:'Springen',pu
 const DEF_H={joy:[.14,.8],bP:[.9,.64],bW:[.77,.8],bJ:[.92,.82],bC:[.77,.58],bX:[.93,.2],bS:[.9,.46],bK:[.79,.43],bB:[.66,.62],bD:[.64,.8],bN:[.66,.44],bT:[.55,.7],top:[.17,.12],on:[.8,.07],perf:[.8,.14]};
 const DF=[{sp:4,yl:3,wf:.45,sp2:.5,lead:0,pc:.9,wcd:1.4,dodge:0},{sp:5.2,yl:6,wf:.9,sp2:.25,lead:0,pc:.6,wcd:1.1,dodge:0},
  {sp:6.2,yl:9,wf:1.5,sp2:.1,lead:1,pc:.45,wcd:.9,dodge:.3},{sp:7,yl:14,wf:2.4,sp2:.03,lead:1,pc:.35,wcd:.7,dodge:.9}];
-const DEF_SRV='ws://woody-builder.tun.ply.gg:24041';
+const DEF_SRV='wss://futuristic-arena.onrender.com';
 let CFG={skin:{suit:PAL.suit[0],tone:PAL.tone[0],hair:PAL.hair[0],glow:PAL.glow[0],vis:3,sty:2,hat:0,body:0,v:2,pant:0x2b3040,shoe:0xf4f1ea,eye:0x1c1612,sz:100,hst:0,nc:0xffffff,bomb:null,trail:null,bk:0,fc:0,hd:100,capec:null},binds:{...DEF_B},pb:{...DEF_PB},hud:{},bs:1,name:'',bots:3,diff:1,map:0};
 try{const s=JSON.parse(localStorage.getItem('arena3')||'{}');Object.assign(CFG,s);CFG.binds={...DEF_B,...(s.binds||{})};CFG.skin={...CFG.skin,...(s.skin||{})};CFG.hud=s.hud||{};CFG.pb={...DEF_PB,...(s.pb||{})};CFG.cross={shape:0,size:30,th:2,gap:6,op:100,col:'#00e5ff',rot:0,ol:0,dot:0,ds:2,dyn:0,hc:null,oc:'#000000',...(s.cross||{})}}catch(e){}
 if(!CFG.cross)CFG.cross={shape:0,size:30,th:2,gap:6,op:100,col:'#00e5ff',rot:0,ol:0,dot:0,ds:2,dyn:0,hc:null,oc:'#000000'};
