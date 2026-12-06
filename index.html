@@ -974,7 +974,7 @@ function look(dx,dy,k){k=k||SENS();if(lagS>=30){setTimeout(()=>lookNow(dx,dy,k),
 function lookNow(dx,dy,k){yaw-=dx*k;pitch=Math.max(-.9,Math.min(1.1,pitch-dy*k*(CFG.inv?-1:1)))}
 let locked=false,drag=null,noLock=false,lockWarn=0;
 addEventListener('mousemove',e=>{cmx=e.clientX;cmy=e.clientY;cIn=true;cT=performance.now();if(menu||editing||!started||resOn)return;if(wheelOn){if(document.pointerLockElement)wheelMove(e.movementX||0,e.movementY||0);return}const dx=e.movementX||0,dy=e.movementY||0;if(Math.abs(dx)>300||Math.abs(dy)>300)return;look(dx,dy)});document.addEventListener('mouseleave',()=>{cIn=false});
-const lockPtr=()=>{if(lobbyOn||menu||editing||!started||document.pointerLockElement||!cv.requestPointerLock)return;const n=performance.now();if(n-lockT<250)return;lockT=n;const plain=()=>{try{const q=cv.requestPointerLock();if(q&&q.catch)q.catch(()=>{})}catch(e){}};try{const r=cv.requestPointerLock({unadjustedMovement:true});if(r&&r.catch)r.catch(plain)}catch(e){plain()}};
+const lockPtr=()=>{if(lobbyOn||menu||editing||!started||document.pointerLockElement||!cv.requestPointerLock||(('ontouchstart' in window)&&!matchMedia('(pointer:fine)').matches))return;const n=performance.now();if(n-lockT<250)return;lockT=n;const plain=()=>{try{const q=cv.requestPointerLock();if(q&&q.catch)q.catch(()=>{})}catch(e){}};try{const r=cv.requestPointerLock({unadjustedMovement:true});if(r&&r.catch)r.catch(plain)}catch(e){plain()}};
 addEventListener('keydown',()=>{if(started&&!menu&&!editing&&!resOn&&!document.pointerLockElement)lockPtr()},true);
 cv.addEventListener('click',lockPtr);
 cv.addEventListener('mousedown',e=>{if(menu||editing||resOn)return;if(wheelOn){e.preventDefault();wheelPick(e.button===0?wsel:-1);return}keys['Mouse'+e.button]=1;if(e.button>0)e.preventDefault();actKey('Mouse'+e.button);if(e.button==0){if(legacyP())want.p=1;lockPtr()}if(e.button==2&&legacyB())want.w=1});
@@ -1006,6 +1006,12 @@ const jend=e=>{if(e.pointerId===jid){jid=null;jx=jy=0;knob.style.left=knob.style
   ['touchend','touchcancel'].forEach(t=>window.addEventListener(t,recon,{passive:true,capture:true}));
   cv.addEventListener('lostpointercapture',e=>{if(e.pointerId===lid)relL();if(e.pointerId===fj)relJ()});
   window.addEventListener('blur',()=>{relL();relJ()});document.addEventListener('visibilitychange',()=>{if(document.hidden){relL();relJ()}});
+  /* FIX: haengende Touch-Zustaende (Kamera/Joystick) nach Lobby/Overlay */
+  const actP=new Set();
+  const resetTouch=()=>{actP.clear();relL();relJ();jid=null;fj=null;jx=jy=0;knob.style.left=knob.style.top='35px';joy.style.opacity='';touchSprint=false;touchCrouch=false;try{for(const k in keys)keys[k]=0}catch(_){}want.p=0;want.w=0;try{layout()}catch(_){}};
+  window.__resetTouch=resetTouch;
+  window.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;if(actP.size===0){relL();relJ()}actP.add(e.pointerId)},{capture:true,passive:true});
+  ['pointerup','pointercancel'].forEach(t=>window.addEventListener(t,e=>{if(e.pointerType==='mouse')return;actP.delete(e.pointerId);if(actP.size===0){relL();relJ()}},{capture:true,passive:true}));
  const t5=$('t5');if(!t5)return;const box=document.createElement('div');t5.appendChild(box);
  function ui(){box.innerHTML='';const l=document.createElement('label');l.textContent=de?'HANDY-STEUERUNG':'MOBILE CONTROLS';l.style.marginTop='14px';box.appendChild(l);
   [['tfl',de?'Schwebender Joystick (linke Bildschirmhälfte)':'Floating joystick (left half)'],['hap',de?'Vibration beim Drücken':'Vibration on tap']].forEach(([k,n])=>{
@@ -1253,9 +1259,9 @@ function toLobby(){if(!started)return;try{lobbyOn=false;$('lobby').style.display
  try{homeLobby()}catch(_){}openHome();$('go').textContent=A('play')}
 $('hSet2').onclick=()=>openPanel('t1');$('hLobby').onclick=toLobby;
 var lobbyOn=false;
-function lobbyShow(){lobbyOn=true;resOn=true;try{hideWasted()}catch(_){}if(document.pointerLockElement)document.exitPointerLock();$('lobby').style.display='flex';lobbyUI.s='';lobbyUI();if(!lobbyShow.t)lobbyShow.t=setInterval(lobbyTick,350)}
+function lobbyShow(){lobbyOn=true;resOn=true;try{window.__resetTouch&&window.__resetTouch()}catch(_){}try{hideWasted()}catch(_){}if(document.pointerLockElement)document.exitPointerLock();$('lobby').style.display='flex';lobbyUI.s='';lobbyUI();if(!lobbyShow.t)lobbyShow.t=setInterval(lobbyTick,350)}
 function syncLeaderMap(){try{if(!room||amLeader())return;const lp=leaderPeer();for(const r of remotes.values())if(r.peer===lp&&r.mp>=0&&r.mp<MAPS.length&&r.mp!==mapI&&!!MAPS[r.mp].u===(curModeSafe()==='up')){CFG.map=r.mp;setMap(r.mp);return}}catch(_){}}
-function lobbyClose(){if(!lobbyOn)return;syncLeaderMap();lobbyOn=false;$('lobby').style.display='none';resOn=false;ended=false;graceT=time+2.5;resetScores();lockPtr()}
+function lobbyClose(){if(!lobbyOn)return;syncLeaderMap();lobbyOn=false;$('lobby').style.display='none';resOn=false;ended=false;graceT=time+2.5;resetScores();try{window.__resetTouch&&window.__resetTouch()}catch(_){}lockPtr()}
 function lobbyLeave(){lobbyOn=false;$('lobby').style.display='none';resOn=false;toLobby()}
 function lobbyTick(){if(!lobbyOn)return;syncLeaderMap();if(!amLeader()){const lp=leaderPeer();for(const r of remotes.values())if(r.peer===lp&&r.lb===0){lobbyClose();return}}lobbyUI()}
 function lbMode(d){const K=['inf','first','up','team','ctf','dash','br'];let i=K.indexOf(curModeSafe());if(i<0)i=0;i=(i+d+K.length)%K.length;CFG.mode=K[i];locInf=null;save();try{setMap(mapI)}catch(_){}try{gmodeUI()}catch(_){}try{skinUI()}catch(_){}lobbyUI.s='';lobbyUI()}
