@@ -208,12 +208,12 @@ setTimeout(function(){if(done)return;done=true;scr.classList.add('out');setTimeo
 </div>
 <div id="eb"><button class="pb" id="ebd" data-i="done">Fertig</button><button class="pb" id="ebr" data-i="std">Standard</button></div>
 <div id="res"><div class="rc"><div id="rt"></div><div id="rsub"></div><div id="rl"></div><div id="rb"></div></div></div><div id="lobby"><div class="rc"><div id="lbT">LOBBY</div><div id="lbSub"></div><div id="lbL"></div><div class="lbl" id="lbML"></div><div class="lbb" id="lbM"></div><div class="lbb" id="lbTm"></div><div class="lbb" id="lbB"></div><div class="hint" id="lbH"></div></div></div><div id="home">
-<div class="ftop"><div class="hlogo" id="hlogo"></div><div class="ftabs"><button class="hb" id="hSet"></button><button class="hb" id="hSkin"></button><button class="hb" id="hGrp"></button><button class="hb" id="hFr"></button><button class="hb" id="hAcc"></button></div></div>
+<div class="ftop"><div class="hlogo" id="hlogo"></div><div class="ftabs"><button class="hb" id="hSet"></button><button class="hb" id="hSkin"></button><button class="hb" id="hFig"></button><button class="hb" id="hGrp"></button><button class="hb" id="hFr"></button><button class="hb" id="hAcc"></button></div></div>
 <div class="fmid"><div class="fparty" id="fparty"></div><div class="fname" id="fname"></div></div>
 <div class="fbot"><div class="fhint" id="fhint"></div><div class="fplay"><button class="fpill" id="fgm"></button><div class="fmodes"><div class="fmode"><button id="fmL">◀</button><div class="fmt"><b id="fmN"></b><small id="fmMap"></small></div><button id="fmR">▶</button></div><div class="fteam" id="fteam"></div></div><button class="hb big" id="hPlay"></button><button class="hb pz" id="hSet2"></button><button class="hb pz" id="hLobby"></button></div></div>
 </div><div id="zoomb"><button id="zi">+</button><button id="zo">−</button></div><div id="ver">v140</div><div id="ov"><div class="card"><button class="pb" id="pback" style="width:100%;margin-bottom:10px;text-align:start"></button>
 <div class="logo"><svg viewBox="0 0 64 64" width="46" height="46"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#ff2e88"/></linearGradient></defs><polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#0a1230" stroke="url(#lg)" stroke-width="3.5"/><circle cx="29" cy="37" r="13" fill="url(#lg)"/><path d="M38.5 27.5l6-6.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M44.5 21l2.5-5.5M44.5 21l5.5 1M44.5 21l-1.5-5.5" stroke="#ffe14d" stroke-width="2.4" stroke-linecap="round"/><path d="M22 36a7.5 7.5 0 0 1 6.5-6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/></svg><h1>FUTURISTIC ARENA</h1></div>
-<div class="tabs"><button data-t="t1" class="on" data-i="tab1">SPIEL</button><button data-t="t6" data-i="gtitle">GRUPPE</button><button data-t="t10" data-i="tabChat">CHAT</button><button data-t="t8" data-i="tabAcc">KONTO</button><button data-t="t11" data-i="accFr">FREUNDE</button><button data-t="t2" data-i="tab2">SKIN</button><button data-t="t3" data-i="tab3">STEUERUNG</button><button data-t="t4" data-i="tab4">ZIELEN</button><button data-t="t5" data-i="tab5">HUD</button><button data-t="t7" data-i="tabGfx">GRAFIK</button><button data-t="t9" data-i="tabSnd">TON</button></div>
+<div class="tabs"><button data-t="t1" class="on" data-i="tab1">SPIEL</button><button data-t="t6" data-i="gtitle">GRUPPE</button><button data-t="t10" data-i="tabChat">CHAT</button><button data-t="t8" data-i="tabAcc">KONTO</button><button data-t="t11" data-i="accFr">FREUNDE</button><button data-t="t2" data-i="tab2">SKIN</button><button data-t="t12" data-i="body">FIGUR</button><button data-t="t3" data-i="tab3">STEUERUNG</button><button data-t="t4" data-i="tab4">ZIELEN</button><button data-t="t5" data-i="tab5">HUD</button><button data-t="t7" data-i="tabGfx">GRAFIK</button><button data-t="t9" data-i="tabSnd">TON</button></div>
 <div id="t1"><label data-i="lang">SPRACHE</label><div class="seg" id="langs" style="flex-wrap:wrap;margin-bottom:6px"></div>
 <label data-i="name">NAME</label><input type="text" id="nm" maxlength="14"><div class="hint" id="nmw" style="color:#ff6b86;display:none"></div><label data-i="modeT">MODUS</label><div class="seg" id="gmd"></div><div class="hint" id="gmh"></div>
 <label><span data-i="bots">BOTS</span>: <span id="bv">3</span></label><input type="range" id="bn" min="0" max="15" value="3">
@@ -246,8 +246,37 @@ setTimeout(function(){if(done)return;done=true;scr.classList.add('out');setTimeo
 <div id="acFr"><label data-i="accAdd">FREUND HINZUFÜGEN</label><div class="row"><input type="text" id="afc" maxlength="6" inputmode="numeric" placeholder="123456"><button class="pb" id="afa" data-i="accAddB">HINZUFÜGEN</button></div><div class="hint" id="afm" style="color:#ff6b86"></div>
 <label data-i="accFr">FREUNDE</label><div id="afl" style="display:flex;flex-direction:column;gap:6px"></div></div></div>
 <div id="t2" hidden>
-<label id="catT">KATEGORIE</label><div class="seg" id="prc" style="flex-wrap:wrap"></div><label data-i="outfits">OUTFITS</label><div class="seg" id="pr" style="flex-wrap:wrap"></div><div class="seg" id="pslots" style="flex-wrap:wrap;margin-top:6px"></div><label data-i="suit">ANZUG</label><div class="sws" id="s1"></div><label data-i="skin">HAUT</label><div class="sws" id="s2"></div>
-<label data-i="hair">HAARE</label><div class="sws" id="s3"></div><label data-i="glow">LEUCHTFARBE</label><div class="sws" id="s4"></div><label data-i="vis">FUTURE-BRILLE</label><div class="seg" id="vs"></div><label data-i="sty">RÜSTUNG</label><div class="seg" id="ss"></div><label data-i="hat">KOPFSCHMUCK</label><div class="seg" id="hs"></div><label data-i="body">FIGUR</label><div class="seg" id="bd"></div><label><span data-i="szl"></span>: <span id="szv"></span>%</label><input type="range" id="szr" min="80" max="125"><label data-i="pant">HOSE</label><div class="sws" id="s5"></div><label data-i="shoe">SCHUHE</label><div class="sws" id="s6"></div><label data-i="eyec">AUGENFARBE</label><div class="sws" id="s7"></div><label data-i="hstl">HAARSTIL</label><div class="seg" id="hst"></div><label data-i="ncl">NAMENSFARBE</label><div class="sws" id="s8"></div><label data-i="bombc">BOMBENFARBE</label><div class="sws" id="s9"></div><label data-i="trailc">SPURFARBE (SPRINT)</label><div class="sws" id="s10"></div><label data-i="bkl">RÜCKEN</label><div class="seg" id="bks"></div><label data-i="capel">UMHANG-/FLÜGELFARBE</label><div class="sws" id="s11"></div><label data-i="glvl">HANDSCHUHE</label><div class="sws" id="s12"></div><label data-i="beltl">GÜRTEL</label><div class="sws" id="s13"></div><label data-i="fcl">GESICHT</label><div class="seg" id="fcs"></div><label id="aul">AURA</label><div class="seg" id="aus" style="flex-wrap:wrap"></div><label id="aucl">AURA-FARBE</label><div class="sws" id="s14"></div><label><span id="auzl"></span>: <span id="auzv"></span>%</label><input type="range" id="auz" min="50" max="170"><label id="eml">SYMBOL</label><div class="seg" id="ems" style="flex-wrap:wrap"></div><label><span data-i="hdl"></span>: <span id="hdv"></span>%</label><input type="range" id="hdr" min="80" max="140">
+<label id="catT">KATEGORIE</label><div class="seg" id="prc" style="flex-wrap:wrap"></div>
+<label data-i="outfits">OUTFITS</label><div class="seg" id="pr" style="flex-wrap:wrap"></div><div class="seg" id="pslots" style="flex-wrap:wrap;margin-top:6px"></div>
+<label data-i="suit">ANZUG</label><div class="sws" id="s1"></div>
+<label data-i="glow">LEUCHTFARBE</label><div class="sws" id="s4"></div>
+<label data-i="vis">FUTURE-BRILLE</label><div class="seg" id="vs"></div>
+<label data-i="sty">RÜSTUNG</label><div class="seg" id="ss"></div>
+<label data-i="hat">KOPFSCHMUCK</label><div class="seg" id="hs"></div>
+<label data-i="pant">HOSE</label><div class="sws" id="s5"></div>
+<label data-i="shoe">SCHUHE</label><div class="sws" id="s6"></div>
+<label data-i="ncl">NAMENSFARBE</label><div class="sws" id="s8"></div>
+<label data-i="bombc">BOMBENFARBE</label><div class="sws" id="s9"></div>
+<label data-i="trailc">SPURFARBE (SPRINT)</label><div class="sws" id="s10"></div>
+<label data-i="bkl">RÜCKEN</label><div class="seg" id="bks"></div>
+<label data-i="capel">UMHANG-/FLÜGELFARBE</label><div class="sws" id="s11"></div>
+<label data-i="glvl">HANDSCHUHE</label><div class="sws" id="s12"></div>
+<label data-i="beltl">GÜRTEL</label><div class="sws" id="s13"></div>
+<label id="aul">AURA</label><div class="seg" id="aus" style="flex-wrap:wrap"></div>
+<label id="aucl">AURA-FARBE</label><div class="sws" id="s14"></div>
+<label><span id="auzl"></span>: <span id="auzv"></span>%</label><input type="range" id="auz" min="50" max="170">
+<label id="eml">SYMBOL</label><div class="seg" id="ems" style="flex-wrap:wrap"></div>
+</div>
+<div id="t12" hidden>
+<label data-i="body">FIGUR</label><div class="seg" id="bd"></div>
+<label><span data-i="szl"></span>: <span id="szv"></span>%</label><input type="range" id="szr" min="80" max="125">
+<label><span data-i="hdl"></span>: <span id="hdv"></span>%</label><input type="range" id="hdr" min="80" max="140">
+<label data-i="skin">HAUT</label><div class="sws" id="s2"></div>
+
+<label data-i="hair">HAARE</label><div class="sws" id="s3"></div>
+<label data-i="hstl">HAARSTIL</label><div class="seg" id="hst"></div>
+<label data-i="eyec">AUGENFARBE</label><div class="sws" id="s7"></div>
+<label data-i="fcl">GESICHT</label><div class="seg" id="fcs"></div>
 </div>
 <div id="t5" hidden><label data-i="hudT">HUD</label><div id="hhl"></div></div>
 <div id="t3" hidden><div class="hint" id="lockst" style="margin:0 0 8px"></div>
@@ -273,7 +302,8 @@ setTimeout(function(){if(done)return;done=true;scr.classList.add('out');setTimeo
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // Firebase-Konfiguration (derzeit nicht verwendet, nur hinterlegt)
-const FIREBASE_CONFIG={apiKey:"AIzaSyCQ7dxoatmTZ-AV3L23ISG1CUB4yQu6-mw",authDomain:"futuristic-arena.firebaseapp.com",projectId:"futuristic-arena",storageBucket:"futuristic-arena.firebasestorage.app",messagingSenderId:"327284033415",appId:"1:327284033415:web:001cc8f4477757ac133522",measurementId:"G-T2C2R5WDYP"};
+const /* ⚠ DEINE FIREBASE-DATEN: Beim Austauschen der Datei diese Zeile aus deiner bisherigen, funktionierenden index.html übernehmen. */
+FIREBASE_CONFIG={apiKey:"AIzaSyCQ7dxoatmTZ-AV3L23ISG1CUB4yQu6-mw",authDomain:"futuristic-arena.firebaseapp.com",projectId:"futuristic-arena",storageBucket:"futuristic-arena.firebasestorage.app",messagingSenderId:"327284033415",appId:"1:327284033415:web:001cc8f4477757ac133522",measurementId:"G-T2C2R5WDYP"};
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),PH=x=>new THREE.MeshPhongMaterial(x),BM=x=>new THREE.MeshBasicMaterial(x);
 const PAL={suit:[0x2f6fb5,0x2266ee,0xff2e88,0x14d6a0,0xffb400,0x9b5cff,0xeeeeee,0xff4d2e,0x222a44,0xff7a00,0x00b7ff,0x8a2be2,0x2ecc71,0xe84393,0x111111,0xc0c0ff,0x7a1f2b],tone:[0xe8b896,0xffdfc4,0xf1c27d,0xc68642,0x8d5524,0x4a2c17,0x7ee8a0,0xfad7b8,0xd9a066,0xb98a5e,0xa9b6c9],
  hair:[0x3a281d,0x111111,0x442200,0xcc9933,0xe0e0e0,0xff3d9a,0x2fe0ff,0xff7a00,0x2e7bff,0x8a2be2,0x2ecc71,0xff3355],glow:[0x00e5ff,0xff2e88,0x7cff3a,0xffd400,0xb26bff,0xffffff,0x00ff9d,0xff7a00,0xff3355,0x2e7bff]};
@@ -921,7 +951,7 @@ function slotUI(){const el=$('pslots');if(!el)return;el.innerHTML='';const rb=do
 function preUI(){catUI();const el=$('pr');el.innerHTML='';PRE.forEach((q,qi)=>{if(!inCat(q.n))return;const b=document.createElement('button');b.textContent=A('pre')[qi]||q.n;b.style.flex='1 0 30%';b.onclick=()=>{Object.assign(CFG.skin,{body:0,pant:0x2b3040,shoe:0xf4f1ea,eye:0x1c1612,sz:100,hst:0,nc:0xffffff,bomb:null,trail:null,bk:0,fc:0,hd:100,capec:null,glv:null,belt:null,au:0,auc:null,auz:100},q);delete CFG.skin.n;applySkin(P,CFG.skin);save();skinUI()};el.appendChild(b)});slotUI()}
 
 preUI();
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10','t11'].forEach(t=>$(t).hidden=t!==b.dataset.t)});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10','t11','t12'].forEach(t=>$(t).hidden=t!==b.dataset.t)});
 $('nm').value=CFG.name;$('bn').value=CFG.bots;$('bv').textContent=CFG.bots;$('bn').oninput=e=>$('bv').textContent=e.target.value;try{const obT=v=>{$('obv').textContent=v?v:(TL('OFF','AUS'))};$('obn').value=CFG.ob?CFG.obn:0;obT(+$('obn').value);$('obn').oninput=e=>{const v=+e.target.value;CFG.ob=v>0?1:0;if(v)CFG.obn=v;obT(v);save();try{lobbyUI.s=''}catch(_){}}}catch(_){}
 const dfb=[...$('df').children];function setDf(){dfb.forEach((b,i)=>b.classList.toggle('on',i==CFG.diff))}setDf();dfb.forEach((b,i)=>b.onclick=()=>{CFG.diff=i;setDf()});
 $('cd').value=(location.hash||'').slice(1).replace(/[^a-z0-9-]/gi,'').toLowerCase().slice(0,16);
@@ -1908,10 +1938,10 @@ function loop(now){
  if(time-wT>(IS_MOB?.12:.04)){wT=time;const wp=water.geometry.attributes.position;for(let i=0;i<wp.count;i++)wp.setZ(i,Math.sin(wp.getX(i)*.25+time)*.25+Math.cos(wp.getY(i)*.2+time*1.3)*.2);wp.needsUpdate=true;}
  const SP=(P.out&&brSpec&&!brSpec.out&&!brSpec.off)?brSpec:P;const hp=SP.m.position.clone();hp.y+=1.68-.42*(SP.cr||0);
  const bh=!menu&&!!(keys[CFG.binds.lookback]||PAD.back||touchBack);backAmt+=((bh?Math.PI:0)-backAmt)*Math.min(1,dt*14);const yv=yaw+backAmt;
- const pvw=menu&&!editing&&(!started||(panelOpen&&!$('t2').hidden));
+ const pvw=menu&&!editing&&(!started||(panelOpen&&(!$('t2').hidden||!$('t12').hidden)));
  if(started&&skPv&&!pvw){bots.forEach(b=>{b.m.visible=botsOn&&!b.off&&!(b.dead>0)});P.m.visible=!fp}
  if(pvw!==skPv){skPv=pvw;document.body.classList.toggle('skinprev',pvw&&started);if(!pvw)$('zoomb').style.display='none'}
- if(pvw){if(!started&&!(panelOpen&&!$('t2').hidden))lobY=Math.PI;else if(!lobDrag)lobY+=dt*.7;P.m.rotation.y=lobY;P.m.visible=true;bots.forEach(b=>{b.m.visible=false});if(started)remotes.forEach(r=>{r.m.visible=false});const sk=panelOpen&&!$('t2').hidden;lobD+=((sk?lobZ*.58:lobZ)-lobD)*Math.min(1,dt*5);const kc=Math.max(0,Math.min(1,(3.3-lobD)/1.5)),w=(sk&&innerWidth>innerHeight*1.1?1.2:0)*(lobD/3.3);cam.position.set(hp.x,hp.y-.45-.1*kc,hp.z+lobD);cam.lookAt(hp.x-w,hp.y-1.05+.4*kc,hp.z);{const z=$('zoomb'),v=sk?'flex':'none';if(z.style.display!==v)z.style.display=v}}
+ if(pvw){if(!started&&!(panelOpen&&(!$('t2').hidden||!$('t12').hidden)))lobY=Math.PI;else if(!lobDrag)lobY+=dt*.7;P.m.rotation.y=lobY;P.m.visible=true;bots.forEach(b=>{b.m.visible=false});if(started)remotes.forEach(r=>{r.m.visible=false});const sk=panelOpen&&(!$('t2').hidden||!$('t12').hidden);lobD+=((sk?lobZ*.58:lobZ)-lobD)*Math.min(1,dt*5);const kc=Math.max(0,Math.min(1,(3.3-lobD)/1.5)),w=(sk&&innerWidth>innerHeight*1.1?1.2:0)*(lobD/3.3);cam.position.set(hp.x,hp.y-.45-.1*kc,hp.z+lobD);cam.lookAt(hp.x-w,hp.y-1.05+.4*kc,hp.z);{const z=$('zoomb'),v=sk?'flex':'none';if(z.style.display!==v)z.style.display=v}}
  else if(fp){cam.position.copy(hp);cam.rotation.set(pitch,yv,0)}
  else{if(Math.abs(P.vy)<.6)camGY+=(P.m.position.y-camGY)*Math.min(1,dt*10);const ymin=camGY+.18,pe=Math.min(pitch,Math.asin(Math.max(-1,Math.min(1,(hp.y+.25-ymin)/4.2))));if(pitch>pe&&pe>-.2)pitch=pe;const cp=Math.cos(pe),f=V(-Math.sin(yv)*cp,Math.sin(pe),-Math.cos(yv)*cp);cam.position.copy(hp).addScaledVector(f,-4.2).add(V(Math.cos(yv)*.85,.25,-Math.sin(yv)*.85));cam.position.y=Math.max(cam.position.y,ymin);cam.rotation.set(pe,yv,0)}
  {const tf=(P.dashT>0?95:P.sprint?78:70)-(window.__fovZ||0);if(Math.abs(cam.fov-tf)>.05){cam.fov+=(tf-cam.fov)*Math.min(1,dt*6);cam.updateProjectionMatrix()}}
@@ -2961,6 +2991,17 @@ body.fullpanel #ov{background:#050818f4;backdrop-filter:blur(6px);-webkit-backdr
 body.fullpanel .card{width:100%;max-width:100%;border-right:0;box-shadow:none}
 </style>
 <script>
-setInterval(function(){try{document.body.classList.toggle('fullpanel',!!panelOpen&&!started&&!!menu&&document.getElementById('t2').hidden)}catch(e){}},120);
+setInterval(function(){try{document.body.classList.toggle('fullpanel',!!panelOpen&&!started&&!!menu&&document.getElementById('t2').hidden&&document.getElementById('t12').hidden)}catch(e){}},120);
+</script>
+
+<script>
+/* ---------- SKINS und FIGUR als getrennte Einstellungen ---------- */
+(function(){try{
+const $$=id=>document.getElementById(id);
+$$('hFig').onclick=()=>openPanel('t12');
+const _hu=homeUI;
+homeUI=function(){_hu.apply(this,arguments);try{$$('hSkin').textContent=A('tab2');$$('hFig').textContent=A('body');$$('hFig').style.display=started?'none':''}catch(_){}};
+homeUI();
+}catch(e){console.error('skins/figur',e)}})();
 </script>
 </body></html>
