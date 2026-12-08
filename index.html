@@ -2044,7 +2044,7 @@ input[type=password]{width:100%;box-sizing:border-box;padding:11px;border-radius
  const lab=u=>(u.displayName||(u.email?u.email.split('@')[0]:'')||(u.phoneNumber?'...'+u.phoneNumber.slice(-4):'')||A('fbGuestName')).slice(0,20);
  const fbCode=uid=>{let h=2166136261;for(let i=0;i<uid.length;i++){h^=uid.charCodeAt(i);h=Math.imul(h,16777619)}return String(100000+((h>>>0)%900000))};
  const ERR={'auth/invalid-credential':'cred','auth/wrong-password':'cred','auth/user-not-found':'cred','auth/invalid-login-credentials':'cred','auth/email-already-in-use':'inuse','auth/weak-password':'weak','auth/invalid-email':'mail','auth/missing-email':'mail','auth/popup-closed-by-user':'pop','auth/cancelled-popup-request':'pop','auth/popup-blocked':'pop','auth/network-request-failed':'net','auth/invalid-phone-number':'phone','auth/missing-phone-number':'phone','auth/invalid-verification-code':'code','auth/missing-verification-code':'code','auth/code-expired':'code','auth/too-many-requests':'many','auth/operation-not-allowed':'noprov','auth/admin-restricted-operation':'noprov','auth/unauthorized-domain':'domain','auth/operation-not-supported-in-this-environment':'file'};
- const err=e=>{const c=(e&&e.code)||'',m=ERR[c]||'gen';return A('fbE_'+m)+(m==='gen'&&c?' ('+c+')':'')};
+ const err=e=>{const c=(e&&e.code)||'',m=ERR[c]||'gen';return A('fbE_'+m)+(m==='domain'?' → '+location.hostname:'')+(c?' ('+c+')':'')};
  const msg=t=>{FB.msg=t||'';accUI()};
  const run=f=>async()=>{msg('');try{await f()}catch(e){console.error(e);msg(err(e))}};
 
