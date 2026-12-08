@@ -2122,8 +2122,8 @@ input[type=password]{width:100%;box-sizing:border-box;padding:11px;border-radius
  function paint(){
   if(!$('t8'))return;
   $('acLogin').style.display='none';
-  const out=!FB.user;
-  $('acFbL').style.display=out?'':'none';
+  const out=!FB.user,guest=!!FB.user&&!!FB.user.isAnonymous;
+  $('acFbL').style.display=(out||guest)?'':'none';try{$('fbN').style.display=guest?'none':''}catch(e){}
   if(out){$('acMe').style.display='none';$('acFr').style.display='none';$('aco').style.display='none';$('acWho').textContent=''}
   else{$('aco').style.display='';$('acWho').textContent=A('accIn').replace('{n}',lab(FB.user))}
   $('acm').textContent=FB.msg||(FB.user?A('accSrvH'):'');
@@ -2937,5 +2937,32 @@ function chip(){try{
  if(b.textContent!==t)b.textContent=t;if(b.style.color!==c)b.style.color=c;if(b.style.borderColor!==c)b.style.borderColor=c}catch(_){}}
 setInterval(chip,800);chip();
 }catch(e){console.error('hauptmenue',e)}})();
+</script>
+
+<script>
+/* ---------- Hauptmenü: Gruppenmitglieder stehen als 3D-Figuren neben dir (wie bei Fortnite) ---------- */
+(function(){try{
+const inHome=()=>!!menu&&!started&&!lobbyOn&&!resOn;
+const idx=new Map();
+function spot(i,bp,th){const sg=(i%2===0)?1:-1,k=1+Math.floor(i/2),off=sg*1.05*k,lx=Math.cos(th),lz=-Math.sin(th),fx=Math.sin(th),fz=Math.cos(th);
+ return{x:bp.x+lx*off-fx*.22*k,y:bp.y,z:bp.z+lz*off-fz*.22*k}}
+const _so=snapOf;
+snapOf=function(p,now,L){const o=_so.apply(this,arguments);
+ try{if(!o||!inHome())return o;const i=idx.get(p.peer);if(i==null||i>2)return o;
+  const t=spot(i,P.m.position,P.m.rotation.y);return Object.assign({},o,{x:t.x,y:t.y,z:t.z,yaw:P.m.rotation.y})}catch(_){return o}};
+const _sr=syncRemotes;
+syncRemotes=function(dt){
+ const h=inHome();
+ if(h){let i=0;for(const r of remotes.values())idx.set(r.peer,i++)}
+ _sr.apply(this,arguments);
+ try{
+  if(h){const bp=P.m.position,th=P.m.rotation.y;
+   for(const r of remotes.values()){const i=idx.get(r.peer);if(i==null||i>2){r.m.visible=false;continue}
+    if(!r._hm){const t=spot(i,bp,th);r._hm=1;r.m.position.set(t.x,t.y,t.z);r.yaw=th;r.m.rotation.y=th}
+    r.m.visible=!r.dead}}
+  else for(const r of remotes.values())r._hm=0;
+ }catch(_){}
+};
+}catch(e){console.error('lobby-gruppe',e)}})();
 </script>
 </body></html>
