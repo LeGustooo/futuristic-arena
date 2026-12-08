@@ -211,7 +211,7 @@ setTimeout(function(){if(done)return;done=true;scr.classList.add('out');setTimeo
 <div class="ftop"><div class="hlogo" id="hlogo"></div><div class="ftabs"><button class="hb" id="hSet"></button><button class="hb" id="hSkin"></button><button class="hb" id="hFig"></button><button class="hb" id="hGrp"></button><button class="hb" id="hFr"></button><button class="hb" id="hAcc"></button></div></div>
 <div class="fmid"><div class="fparty" id="fparty"></div><div class="fname" id="fname"></div></div>
 <div class="fbot"><div class="fhint" id="fhint"></div><div class="fplay"><button class="fpill" id="fgm"></button><div class="fmodes"><div class="fmode"><button id="fmL">◀</button><div class="fmt"><b id="fmN"></b><small id="fmMap"></small></div><button id="fmR">▶</button></div><div class="fteam" id="fteam"></div></div><button class="hb big" id="hPlay"></button><button class="hb pz" id="hSet2"></button><button class="hb pz" id="hLobby"></button></div></div>
-</div><div id="zoomb"><button id="zi">+</button><button id="zo">−</button></div><div id="ver">v142</div><div id="ov"><div class="card"><button class="pb" id="pback" style="width:100%;margin-bottom:10px;text-align:start"></button>
+</div><div id="zoomb"><button id="zi">+</button><button id="zo">−</button></div><div id="ver">v143</div><div id="ov"><div class="card"><button class="pb" id="pback" style="width:100%;margin-bottom:10px;text-align:start"></button>
 <div class="logo"><svg viewBox="0 0 64 64" width="46" height="46"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#ff2e88"/></linearGradient></defs><polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#0a1230" stroke="url(#lg)" stroke-width="3.5"/><circle cx="29" cy="37" r="13" fill="url(#lg)"/><path d="M38.5 27.5l6-6.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M44.5 21l2.5-5.5M44.5 21l5.5 1M44.5 21l-1.5-5.5" stroke="#ffe14d" stroke-width="2.4" stroke-linecap="round"/><path d="M22 36a7.5 7.5 0 0 1 6.5-6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/></svg><h1>FUTURISTIC ARENA</h1></div>
 <div class="tabs"><button data-t="t1" class="on" data-i="tab1">SPIEL</button><button data-t="t6" data-i="gtitle">GRUPPE</button><button data-t="t10" data-i="tabChat">CHAT</button><button data-t="t8" data-i="tabAcc">KONTO</button><button data-t="t11" data-i="accFr">FREUNDE</button><button data-t="t2" data-i="tab2">SKIN</button><button data-t="t12" data-i="body">FIGUR</button><button data-t="t3" data-i="tab3">STEUERUNG</button><button data-t="t4" data-i="tab4">ZIELEN</button><button data-t="t5" data-i="tab5">HUD</button><button data-t="t7" data-i="tabGfx">GRAFIK</button><button data-t="t9" data-i="tabSnd">TON</button></div>
 <div id="t1"><label data-i="lang">SPRACHE</label><div class="seg" id="langs" style="flex-wrap:wrap;margin-bottom:6px"></div>
@@ -3070,5 +3070,54 @@ body.fullpanel .card{--px:max(22px,calc((100vw - 940px)/2))}
   if(sm.textContent!==w)sm.textContent=w}catch(_){}};
  setInterval(upd,150);upd();
 }catch(e){console.error('fn-head',e)}})();
+</script>
+<script>
+/* ---------- Lobby wie bei Fortnite: nur die Gruppe ist zu sehen, Namen schweben über den Köpfen, keine Bots / HP-Balken ---------- */
+(function(){try{
+const inHome=()=>!!menu&&!started&&!lobbyOn&&!resOn;
+const hex=n=>'#'+((n>>>0)&0xffffff).toString(16).padStart(6,'0');
+function mkTag(e){
+ const c=document.createElement('canvas');c.width=512;c.height=96;
+ const t=new THREE.CanvasTexture(c);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));
+ const b=e.bs||[1,1];
+ s.scale.set(1.7/b[0],.32/b[1],1);s.renderOrder=11;s.visible=false;
+ s.position.y=(e.sp?e.sp.position.y:2.1)+.05;
+ (e.sp&&e.sp.parent?e.sp.parent:e.m).add(s);
+ return e._ntag={s:s,c:c,t:t,k:null}}
+function drawTag(e,g){
+ const nm=(typeof EMB!=='undefined'&&e.em?EMB[e.em]+' ':'')+(e.name||''),col=e.nc!=null?hex(e.nc):'#ffffff',k=nm+'|'+col;
+ if(g.k===k)return;g.k=k;
+ const x=g.c.getContext('2d'),W=512,H=96,F='Rajdhani,system-ui,sans-serif';
+ x.clearRect(0,0,W,H);
+ x.font='800 48px '+F;
+ let w=x.measureText(nm).width;
+ if(w>300){x.font='800 '+Math.floor(48*300/w)+'px '+F;w=x.measureText(nm).width}
+ const pw=w+48,px=(W-pw)/2;
+ x.fillStyle='rgba(8,13,42,.78)';x.strokeStyle='rgba(0,229,255,.85)';x.lineWidth=3;
+ x.beginPath();if(x.roundRect)x.roundRect(px,14,pw,68,34);else x.rect(px,14,pw,68);x.fill();x.stroke();
+ x.textAlign='center';x.textBaseline='middle';x.fillStyle=col;x.fillText(nm,W/2,50);
+ g.t.needsUpdate=true}
+try{document.fonts&&document.fonts.ready.then(()=>{for(const e of [P,...remotes.values()])if(e&&e._ntag)e._ntag.k=null})}catch(_){}
+const _rr=ren.render.bind(ren);
+ren.render=function(sc,c){
+ const sv=[];
+ try{
+  const t2=document.getElementById('t2'),t12=document.getElementById('t12');
+  const prev=panelOpen&&((t2&&!t2.hidden)||(t12&&!t12.hidden));
+  const home=inHome();
+  for(const e of [P,...remotes.values()]){
+   if(!e||!e.m)continue;let g=e._ntag;
+   if(home&&!prev&&e.m.visible){
+    if(!g)g=mkTag(e);drawTag(e,g);g.s.visible=true;
+    if(e!==P&&e.sp&&e.sp.visible){sv.push(e.sp);e.sp.visible=false}
+   }else if(g)g.s.visible=false}
+  if(home){for(const b of bots){
+   if(b.m&&b.m.visible){sv.push(b.m);b.m.visible=false}
+   if(b.sp&&b.sp.visible){sv.push(b.sp);b.sp.visible=false}}}
+ }catch(err){console.error('lobby-names',err)}
+ try{return _rr(sc,c)}finally{for(const o of sv)o.visible=true}
+};
+}catch(e){console.error('lobby-names',e)}})();
 </script>
 </body></html>
