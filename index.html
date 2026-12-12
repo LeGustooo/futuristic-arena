@@ -23,8 +23,9 @@ canvas{display:block;width:100vw;height:100vh;width:100%;height:100%;position:fi
 #hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 0 6px #000}
 .gl{background:linear-gradient(135deg,#0a1230d0,#1a0a3ad0);border:1px solid #00e5ff77;box-shadow:0 0 14px #00e5ff33,inset 0 0 12px #00e5ff18;border-radius:6px}
 #top{position:absolute;padding:8px 12px;min-width:150px}
-#hp{height:10px;background:#0008;border:1px solid #00e5ff55;margin-bottom:6px}
+#hp{position:relative;height:20px;background:#0008;border:1px solid #00e5ff55;margin-bottom:6px}
 #hpb{height:100%;width:100%;background:#00ff9d;box-shadow:0 0 10px currentColor;transition:width .2s}
+#hpn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 14px/1 Rajdhani,system-ui,sans-serif;letter-spacing:1px;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000;pointer-events:none}
 #sc{font-size:14px;line-height:1.4;white-space:pre;letter-spacing:.5px}
 #on{position:absolute;padding:5px 12px;font-size:13px;letter-spacing:1px;white-space:nowrap}
 #msg{position:absolute;top:26%;width:100%;text-align:center;font:900 32px Orbitron,sans-serif;color:#fff;text-shadow:0 0 16px var(--m),0 0 4px #000}
@@ -178,7 +179,7 @@ body.paused #home{justify-content:center;background:#0009}body.paused .fmid,body
 #ldTx{font:700 15px Rajdhani,system-ui,sans-serif;letter-spacing:3px;opacity:.85}
 #ldV{font:600 11px Rajdhani,system-ui,sans-serif;opacity:.6;letter-spacing:1px}
 </style>
-<div id="ldScr"><div id="ldLogo"><svg viewBox="0 0 64 64"><defs><linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#ff2e88"/></linearGradient></defs><polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#0a1230" stroke="url(#ldg)" stroke-width="3.5"/><circle cx="29" cy="37" r="13" fill="url(#ldg)"/><path d="M38.5 27.5l6-6.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M44.5 21l2.5-5.5M44.5 21l5.5 1M44.5 21l-1.5-5.5" stroke="#ffe14d" stroke-width="2.4" stroke-linecap="round"/><path d="M22 36a7.5 7.5 0 0 1 6.5-6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/></svg><b>FUTURISTIC ARENA</b></div><div id="ldBar"><i></i></div><div id="ldTx">LADE SPIEL …</div><div id="ldV">v199</div></div>
+<div id="ldScr"><div id="ldLogo"><svg viewBox="0 0 64 64"><defs><linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#ff2e88"/></linearGradient></defs><polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#0a1230" stroke="url(#ldg)" stroke-width="3.5"/><circle cx="29" cy="37" r="13" fill="url(#ldg)"/><path d="M38.5 27.5l6-6.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M44.5 21l2.5-5.5M44.5 21l5.5 1M44.5 21l-1.5-5.5" stroke="#ffe14d" stroke-width="2.4" stroke-linecap="round"/><path d="M22 36a7.5 7.5 0 0 1 6.5-6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/></svg><b>FUTURISTIC ARENA</b></div><div id="ldBar"><i></i></div><div id="ldTx">LADE SPIEL …</div><div id="ldV">v201</div></div>
 <script>
 /* Ladebildschirm: erscheint sofort beim Öffnen und bei jedem Spielstart, genau 2 Sekunden */
 (function(){
@@ -201,7 +202,7 @@ window.__ldShow=run;run();
 <style id="tabSetHide">#t1 #gmd,#t1 #gmh,#t1 #bn,#t1 #obn,#t1 #df,#t1 #mp,#t1 label:has(#bv),#t1 label:has(#obv),#t1 label[data-i=modeT],#t1 label[data-i=diff],#t1 label[data-i=map]{display:none!important}</style>
 <div id="hud">
 <div id="sl"></div><div id="hit"></div>
-<div id="top" class="gl"><div id="hp"><div id="hpb"></div></div><div id="hpn" style="font-size:16px;margin-bottom:4px">100</div><div id="sc"></div></div>
+<div id="top" class="gl"><div id="hp"><div id="hpb"></div><div id="hpn">100</div></div><div id="sc"></div></div>
 <div id="on" class="gl">…</div><div id="perf" class="gl">FPS –</div><div id="msg"></div><div id="gsl"></div><div id="lkh" data-i="lkh">Klick = Maus fangen</div><div id="lagi">⚠ LAG</div><div id="cross"></div><div id="sv"></div><div id="hm"></div>
 <div class="b ctl s" id="bS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.5" r="2"/><path d="M12.5 8.5l-3.5 3 2.5 3.5-2 5M12.5 8.5l3.5 3.5 3-1M11.5 14.5l3.5 1.5.5 4M3 9h4M2 13h4"/></svg></div><div class="b ctl s" id="bK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="5" r="2"/><path d="M13 8.5l-1 4.5-4 1.5v4M12 13l4.5 2.5v3.5M13 8.5l3.5 2.5M8 21l4-2.5 4 2.5"/></svg></div>
 <div class="b ctl s" id="bD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7M4 5l7 7-7 7"/></svg></div><div class="b ctl s" id="bN"><svg viewBox="-4 -4 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 7.5v6M12 9L7 5M12 9.5l5 2.5M12 13.5l-3.5 4.5-1 3M12 13.5l4 3-1 4.5"/></svg></div><div class="b ctl s" id="bT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><div class="b ctl s" id="bB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg></div>
@@ -214,7 +215,7 @@ window.__ldShow=run;run();
 <div class="ftop"><div class="hlogo" id="hlogo"></div><div class="ftabs"><button class="hb" id="hSet"></button><button class="hb" id="hSkin"></button><button class="hb" id="hFig"></button><button class="hb" id="hGrp"></button><button class="hb" id="hFr"></button><button class="hb" id="hAcc"></button></div></div>
 <div class="fmid"><div class="fparty" id="fparty"></div><div class="fname" id="fname"></div></div>
 <div class="fbot"><div class="fhint" id="fhint"></div><div class="fplay"><button class="fpill" id="fgm"></button><div class="fmodes"><div class="fmode"><button id="fmL">◀</button><div class="fmt"><b id="fmN"></b><small id="fmMap"></small></div><button id="fmR">▶</button></div><div class="fteam" id="fteam"></div></div><button class="hb big" id="hPlay"></button><button class="hb pz" id="hSet2"></button><button class="hb pz" id="hLobby"></button></div></div>
-</div><div id="zoomb"><button id="zi">+</button><button id="zo">−</button></div><div id="ver">v199</div><div id="ov"><div class="card"><button class="pb" id="pback" style="width:100%;margin-bottom:10px;text-align:start"></button>
+</div><div id="zoomb"><button id="zi">+</button><button id="zo">−</button></div><div id="ver">v201</div><div id="ov"><div class="card"><button class="pb" id="pback" style="width:100%;margin-bottom:10px;text-align:start"></button>
 <div class="logo"><svg viewBox="0 0 64 64" width="46" height="46"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#ff2e88"/></linearGradient></defs><polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#0a1230" stroke="url(#lg)" stroke-width="3.5"/><circle cx="29" cy="37" r="13" fill="url(#lg)"/><path d="M38.5 27.5l6-6.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M44.5 21l2.5-5.5M44.5 21l5.5 1M44.5 21l-1.5-5.5" stroke="#ffe14d" stroke-width="2.4" stroke-linecap="round"/><path d="M22 36a7.5 7.5 0 0 1 6.5-6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/></svg><h1>FUTURISTIC ARENA</h1></div>
 <div class="tabs"><button data-t="t1" class="on" data-i="tab1">SPIEL</button><button data-t="t6" data-i="gtitle">GRUPPE</button><button data-t="t10" data-i="tabChat">CHAT</button><button data-t="t8" data-i="tabAcc">KONTO</button><button data-t="t11" data-i="accFr">FREUNDE</button><button data-t="t2" data-i="tab2">SKIN</button><button data-t="t12" data-i="body">FIGUR</button><button data-t="t3" data-i="tab3">STEUERUNG</button><button data-t="t4" data-i="tab4">ZIELEN</button><button data-t="t5" data-i="tab5">HUD</button><button data-t="t7" data-i="tabGfx">GRAFIK</button><button data-t="t9" data-i="tabSnd">TON</button></div>
 <div id="t1"><label data-i="lang">SPRACHE</label><div class="seg" id="langs" style="flex-wrap:wrap;margin-bottom:6px"></div>
@@ -283,7 +284,7 @@ window.__ldShow=run;run();
 </div>
 <div id="t5" hidden><label data-i="hudT">HUD</label><div id="hhl"></div></div>
 <div id="t3" hidden><div class="hint" id="lockst" style="margin:0 0 8px"></div>
-<label data-i="rebind">TASTEN ÄNDERN: Aktion antippen, dann neue Taste, Maustaste (mittlere, Seitentasten, rechte) oder Mausrad drücken (Esc = abbrechen)</label><div id="kl"></div><div class="hint" data-i="hint3a">Am PC: Maus bewegen = umschauen, ohne Klicken oder Halten. Linksklick = Schlagen, Rechtsklick = Bombe. Das Fadenkreuz in der Mitte zeigt, wohin die Bombe fliegt. Doppelsprung: in der Luft nochmal springen. Bodenschlag: in der Luft Hocken drücken. Power-ups einsammeln: Heilung, Speed, Rapid-Fire.</div>
+<label data-i="rebind">TASTEN ÄNDERN: Aktion antippen, dann neue Taste, Maustaste (linke, mittlere, Seitentasten, rechte) oder Mausrad drücken (Esc = abbrechen)</label><div id="kl"></div><div class="hint" data-i="hint3a">Am PC: Maus bewegen = umschauen, ohne Klicken oder Halten. Linksklick = Schlagen, Rechtsklick = Bombe. Das Fadenkreuz in der Mitte zeigt, wohin die Bombe fliegt. Doppelsprung: in der Luft nochmal springen. Bodenschlag: in der Luft Hocken drücken. Power-ups einsammeln: Heilung, Speed, Rapid-Fire.</div>
 <label data-i="pad">CONTROLLER</label><button class="pb" id="padb" style="width:100%">Controller-Modus: Auto</button><div class="hint" id="padst"></div><label data-i="ptyT">CONTROLLER-TYP</label><div class="seg" id="pty" style="flex-wrap:wrap"></div><button class="pb" id="pswp" style="width:100%;margin-top:6px"></button><div class="hint" id="padlive" style="font-family:monospace;white-space:pre-line;word-break:break-all;color:#9fe"></div><label data-i="prb">CONTROLLER-TASTEN</label><div id="pkl"></div><button class="pb" id="prs" data-i="prk" style="width:100%;margin-top:6px">Standard</button><label><span data-i="psens"></span>: <span id="xv7"></span>%</label><input type="range" id="ps" min="20" max="400" value="100"><div class="hint" data-i="hint3b">Controller: Linker Stick = bewegen, rechter Stick = umschauen, A = springen, X oder RB = schlagen, RT = Bombe, LT = sprinten, L3 = Dash, B = hocken, Y = Kamera, LB = 180-Grad-Drehung, R3 (rechten Stick eindrücken, halten) = nach hinten schauen, Start = Pause. Im Menü: Steuerkreuz oder linker Stick wählen, A bestätigt, Start startet oder pausiert.</div><label data-i="tbs">TOUCH-BUTTONS GRÖSSE</label><input type="range" id="bs" min="60" max="150" value="100">
 <div class="row" style="margin-top:10px"><button class="pb" id="hed" data-i="hed" style="flex:1">HUD verschieben</button><button class="pb" id="krs" data-i="krs">Tasten Standard</button></div>
 </div>
@@ -334,7 +335,7 @@ hint1:"Privat: Map wählen, Neu drücken und Code oder Link an Freunde schicken 
 outfits:"OUTFITS",suit:"ANZUG",skin:"HAUT",hair:"HAARE",glow:"LEUCHTFARBE",vis:"FUTURE-BRILLE",sty:"RÜSTUNG",hat:"KOPFSCHMUCK",body:"FIGUR",gnL:"GESCHLECHT",gn:["Klassisch","Mann","Frau"],
 vs:["Visier","Cyber","Monokel","Keine","Zyklop","Sonnenbrille"],ss:["Cyber","Armor","Schlicht","Iron Man","War Machine","Ritter","Samurai","Mecha"],hs:["Haare","Cap","Helm","Mohawk","Kapuze","Krone","Hörner","Heiligenschein","Katzenohren"],bd:["Standard","Kämpfer","Läufer","Roboter","Riese","Mini","Schlank","Muskulös"],
 pre:["Standard","Ranger","Neon Ninja","Astro","Punk","Frost","Gold","Mecha","Titan","Sprinter","Royal","Teufel","Engel","Neko"],
-rebind:"TASTEN ÄNDERN: Aktion antippen, dann neue Taste, Maustaste (mittlere, Seitentasten, rechte) oder Mausrad drücken (Esc = abbrechen)",
+rebind:"TASTEN ÄNDERN: Aktion antippen, dann neue Taste, Maustaste (linke, mittlere, Seitentasten, rechte) oder Mausrad drücken (Esc = abbrechen)",
 hint3a:"Am PC: Maus bewegen = umschauen, ohne Klicken oder Halten. Linksklick = Schlagen, Rechtsklick = Bombe. Das Fadenkreuz in der Mitte zeigt, wohin die Bombe fliegt. Doppelsprung: in der Luft nochmal springen. Bodenschlag: in der Luft Hocken drücken. Heilung: grüne Items einsammeln. Dash: E drücken (kurz unverwundbar). Wer zuerst 10 K.O. hat, gewinnt.",
 pad:"CONTROLLER",padMode:"Controller-Modus",padAuto:"Auto",padOff:"Aus",padConn:"verbunden",padOn:"Controller verbunden",psens:"CONTROLLER-EMPFINDLICHKEIT",
 hint3b:"Controller: Linker Stick = bewegen, rechter Stick = umschauen, A = springen, X oder RB = schlagen, RT = Bombe, LT = sprinten, L3 = Dash, B = hocken, Y = Kamera, LB = 180-Grad-Drehung, R3 (rechten Stick eindrücken, halten) = nach hinten schauen, Start = Pause. Im Menü: Steuerkreuz oder linker Stick wählen, A bestätigt, Start startet oder pausiert.",
@@ -352,7 +353,7 @@ hint1:"Private: pick a map, press New and send the code or link to friends (the 
 outfits:"OUTFITS",suit:"SUIT",skin:"SKIN TONE",hair:"HAIR",glow:"GLOW COLOR",vis:"FUTURE VISOR",sty:"ARMOR",hat:"HEADGEAR",body:"BODY TYPE",gnL:"GENDER",gn:["Classic","Male","Female"],
 vs:["Visor","Cyber","Monocle","None","Cyclops","Shades"],ss:["Cyber","Armor","Plain","Iron Man","War Machine","Ritter","Samurai","Mecha"],hs:["Hair","Cap","Helmet","Mohawk","Hood","Crown","Horns","Halo","Cat ears"],bd:["Standard","Fighter","Runner","Robot","Giant","Mini","Slim","Muscular"],
 pre:["Standard","Ranger","Neon Ninja","Astro","Punk","Frost","Gold","Mecha","Titan","Sprinter","Royal","Devil","Angel","Neko"],
-rebind:"CHANGE KEYS: tap an action, then press a new key, mouse button (middle, side, right) or scroll the wheel (Esc = cancel)",
+rebind:"CHANGE KEYS: tap an action, then press a new key, mouse button (left, middle, side, right) or scroll the wheel (Esc = cancel)",
 hint3a:"On PC: move the mouse to look around, no clicking or holding needed. Left click = punch, right click = bomb. The crosshair in the center shows where the bomb will fly. Double jump: jump again in mid-air. Ground slam: press crouch in mid-air. Healing: collect green items. Dash: press E (briefly invulnerable). First to 10 K.O.s wins.",
 pad:"CONTROLLER",padMode:"Controller mode",padAuto:"Auto",padOff:"Off",padConn:"connected",padOn:"Controller connected",psens:"CONTROLLER SENSITIVITY",
 hint3b:"Controller: left stick = move, right stick = look, A = jump, X or RB = punch, RT = bomb, LT = sprint, L3 = dash, B = crouch, Y = camera, LB = 180° turn, R3 (press and hold right stick) = look behind, Start = pause. In the menu: D-pad or left stick to select, A confirms, Start starts or pauses.",
@@ -904,8 +905,10 @@ function upSpawnPos(){try{const L=UP.list,A0=L[0];if(!A0)return null;const toC=M
 function respawn(e){if(e.isP)hideWasted();e.out=false;e.upI=-1;e.upFl=0;const a=Math.random()*6.28,r=brOn()?3+Math.random()*(R-6):4+Math.random()*7;const q=(UP.on&&UP.list&&UP.list.length)?upSpawnPos():null;if(q){e.m.position.set(q[0],0,q[1]);if(e.isP){try{const A0=UP.list[0];yaw=Math.atan2(-(A0.x-q[0]),-(A0.z-q[1]));pitch=.15}catch(_){}}}else e.m.position.set(Math.cos(a)*r,0,Math.sin(a)*r);e.hp=100;e.noHit=0;e.vy=0;e.kb.set(0,0,0);e.dead=0;e.off=false;e.m.visible=!(e.isP&&fp);e.last=null;e.stum=0;e.hold=(!e.isP&&typeof UP!=='undefined'&&UP.on)?Math.random()*1.2:0}
 function hideBot(b){b.off=true;b.m.visible=false;b.dead=0}
 const rp=a=>a[Math.floor(Math.random()*a.length)],BNM=['Nova','Rex','Zed','Kira','Volt','Echo','Jax','Luna','Axel','Mira','Odin','Sky','Blitz','Nyx','Titan','Ray'];
-const NRM=['Max','Anna','Leon','Mia','Paul','Emma','Felix','Lena','Jonas','Laura','Tim','Sophie','Lukas','Hannah','Ben','Marie','Finn','Lea','Noah','Julia','Elias','Sarah','David','Nina','Tom','Clara','Jan','Emily','Niklas','Lisa','Moritz','Katharina','Simon','Johanna','Daniel','Amelie','Jakob','Greta','Alex','Sam','Chris','Mike','Jessica','Kevin','Lara','Marco','Nico','Pia','Ole','Theo','Luca','Ida','Tobias','Eva','Jonathan','Mara','Philipp','Vera','Robin','Celine'];
-function renameBots(){const k=x=>String(x||'').toLowerCase().replace(/\s+/g,''),me=k(typeof P!=='undefined'&&P?P.name:'');const pool=NRM.filter(x=>k(x)!==me);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}bots.forEach((b,i)=>{b.name=pool[i%pool.length];b.dk=''})}
+const NRM_M=['Max','Leon','Paul','Felix','Jonas','Tim','Lukas','Ben','Finn','Noah','Elias','David','Tom','Jan','Niklas','Moritz','Simon','Daniel','Jakob','Chris','Mike','Kevin','Marco','Nico','Ole','Theo','Luca','Tobias','Jonathan','Philipp','Robin'],
+NRM_F=['Anna','Mia','Emma','Lena','Laura','Sophie','Hannah','Marie','Lea','Julia','Sarah','Nina','Clara','Emily','Lisa','Katharina','Johanna','Amelie','Greta','Jessica','Lara','Pia','Ida','Eva','Mara','Vera','Celine'],
+NRM=[...NRM_M,...NRM_F];
+function renameBots(){const k=x=>String(x||'').toLowerCase().replace(/\s+/g,''),me=k(typeof P!=='undefined'&&P?P.name:'');const shuf=a=>{const p=a.filter(x=>k(x)!==me);for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p};const pM=shuf(NRM_M),pF=shuf(NRM_F),pA=shuf(NRM);let iM=0,iF=0,iA=0;bots.forEach(b=>{const g=b.sk&&b.sk.gn;b.name=g===2?pF[iF++%pF.length]:g===1?pM[iM++%pM.length]:pA[iA++%pA.length];b.dk=''})}
 function setBots(n){n=Math.max(0,Math.min(15,n|0));while(bots.length>n){const b=bots.pop();scene.remove(b.m);ents.splice(ents.indexOf(b),1)}
  const nb0=bots.length;while(bots.length<n){const bs0={suit:rp(PAL.suit),tone:rp(PAL.tone),hair:rp(PAL.hair),glow:rp(PAL.glow),vis:Math.floor(Math.random()*6),sty:Math.floor(Math.random()*8),hat:Math.floor(Math.random()*9),body:Math.floor(Math.random()*6),gn:1+Math.floor(Math.random()*2)};const b=spawn('Bot'+bots.length,bs0,false);b.sk=bs0;b.pers=botPers();bots.push(b);b.bi=bots.length-1;if(!botsOn)hideBot(b)}if(bots.length>nb0)renameBots()}
 const P=spawn(CFG.name,CFG.skin,true);P.sp.visible=false;setBots(CFG.bots);
@@ -915,13 +918,13 @@ function botPers(){const r=(a,b)=>a+Math.random()*(b-a),t=Math.random(),tr=t<.2?
 function botD(e,D){const q=e.pers||(e.pers=botPers()),s=q.s,ag=q.ag;const o={sp:D.sp*(.8+.25*s)*q.m*(q.tr===2?1.1:1),yl:D.yl*s*(q.tr===4?.7:1),wf:D.wf*ag*(q.tr===2?.6:q.tr===1?.7:1),sp2:Math.max(D.sp2,.07)/q.ac,lead:D.lead&&q.ld?1:0,pc:D.pc/Math.sqrt(ag)*(q.tr===2?.8:1),wcd:D.wcd/Math.sqrt(ag),dodge:D.dodge*s*s*(q.tr===3?1.6:1)};return o}
 function wantBots(){const cm=curMode();if(CFG.gmode==='pub')return 0;if(room&&CFG.ob&&amLeader())return Math.max(1,Math.min(15,CFG.obn|0));return cm==='br'?15:cm==='dash'?7:CFG.bots}
 function onlineBotN(){return(botsOn&&room&&remotes.size&&CFG.ob)?bots.length:pbots.length}
-function botPack(){if(CFG.gmode==='pub')return 0;if(!(botsOn&&CFG.ob&&room&&remotes.size>0&&amLeader()&&bots.length))return 0;const r=n=>Math.round(n*100)/100,l=[],s=[],n=[];for(const b of bots){const p=b.m.position,k=b.sk||{};l.push([r(p.x),r(p.y),r(p.z),r(b.yaw||0),Math.round(b.hp),(b.dead>0||b.off)?1:0,b.score|0,tmOf(b),r(b.cr||0),b.out?1:0]);s.push([k.suit,k.tone,k.hair,k.glow,k.vis,k.sty,k.hat,k.body]);n.push(b.name)}return{l,s,n}}
+function botPack(){if(CFG.gmode==='pub')return 0;if(!(botsOn&&CFG.ob&&room&&remotes.size>0&&amLeader()&&bots.length))return 0;const r=n=>Math.round(n*100)/100,l=[],s=[],n=[];for(const b of bots){const p=b.m.position,k=b.sk||{};l.push([r(p.x),r(p.y),r(p.z),r(b.yaw||0),Math.round(b.hp),(b.dead>0||b.off)?1:0,b.score|0,tmOf(b),r(b.cr||0),b.out?1:0]);s.push([k.suit,k.tone,k.hair,k.glow,k.vis,k.sty,k.hat,k.body,k.gn]);n.push(b.name)}return{l,s,n}}
 function syncPuppets(dt){let bb=null;if(room&&remotes.size){const lp=leaderPeer();if(lp!=null&&lp!==myPeer()){const p=room.peers().find(q=>q.peer===lp&&!q.isMe&&q.kind==='viewer');if(p&&p.presence){const pr=snapOf(p,performance.now(),lagS);bb=pr&&pr.bb}}}
  let L=bb&&Array.isArray(bb.l)?bb.l.slice(0,15):[];if(!L.every(d=>Array.isArray(d)&&d.length>=10&&d.every(Number.isFinite)))L=[];
  while(pbots.length>L.length){const q=pbots.pop();scene.remove(q.m)}
  const k=Math.min(1,dt*12);
  for(let i=0;i<L.length;i++){const d=L[i],s=(bb.s&&bb.s[i])||[],nm=String((bb.n&&bb.n[i])||'Bot').replace(/[^\p{L}\p{N} _.-]/gu,'').slice(0,14)||'Bot';let q=pbots[i];
-  if(!q){q=mk(nm,{suit:cl(s[0]),tone:cl(s[1]),hair:cl(s[2]),glow:cl(s[3]),vis:pv(s[4],5),sty:pv(s[5],7),hat:pv(s[6],12),body:pv(s[7],7)},false);q.pb=1;q.bi=i;q.m.position.set(d[0],d[1],d[2]);pbots[i]=q}
+  const psk={suit:cl(s[0]),tone:cl(s[1]),hair:cl(s[2]),glow:cl(s[3]),vis:pv(s[4],5),sty:pv(s[5],7),hat:pv(s[6],12),body:pv(s[7],7),gn:s[8]==null?1:pv(s[8],2)},psg=s.join();if(!q){q=mk(nm,psk,false);q.pb=1;q.bi=i;q.psg=psg;q.m.position.set(d[0],d[1],d[2]);pbots[i]=q}else if(q.psg!==psg){q.psg=psg;try{applySkin(q,psk)}catch(_){}}
   const m=q.m.position,ox=m.x,oz=m.z;m.x+=(d[0]-m.x)*k;m.y+=(d[1]-m.y)*k;m.z+=(d[2]-m.z)*k;
   let dy=d[3]-q.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));q.yaw+=dy*k;q.m.rotation.y=q.yaw;
   q.name=nm;q.hp=d[4];q.dead=d[5];q.score=d[6];q.tm=d[7]?1:0;q.cr=d[8];q.out=!!d[9];q.m.visible=!d[5]&&!d[9];
@@ -1107,7 +1110,7 @@ $('go').onclick=()=>{
 function setBind(c){const old=CFG.binds[rebind];for(const k in CFG.binds)if(k!==rebind&&CFG.binds[k]===c)CFG.binds[k]=old;CFG.binds[rebind]=c;rebind=null;save();renderBinds()}
 const legacyP=()=>!Object.values(CFG.binds).includes('Mouse0'),legacyB=()=>!Object.values(CFG.binds).includes('Mouse2');
 function actKey(c,rep){if(wheelOn){wheelKey(c,rep);return}const B=CFG.binds;if(c===B.punch)want.p=1;if(c===B.balloon)want.w=1;if(c===B.jump)want.j=1;if(c===B.dash)want.d=1;if(!rep&&c===B.dance)wheelOpen();if(!rep&&c===B.chat)chatOpen();if(!rep){if(c===B.cam)toggle()}}
-addEventListener('mousedown',e=>{if(!rebind)return;if(e.button===0)return;e.preventDefault();e.stopPropagation();setBind('Mouse'+e.button)},true);
+addEventListener('mousedown',e=>{if(!rebind)return;if(e.button===0){const t=e.target&&e.target.closest?e.target:null,ab=t&&t.closest('.kr.act button');if(t&&!ab&&t.closest('button,input,select,textarea,a,label'))return;if(ab){const eat=ev=>{ev.stopPropagation();ev.preventDefault()};document.addEventListener('click',eat,true);setTimeout(()=>document.removeEventListener('click',eat,true),400)}}e.preventDefault();e.stopPropagation();setBind('Mouse'+e.button)},true);
 addEventListener('wheel',e=>{if(rebind){e.preventDefault();setBind(e.deltaY<0?'WheelUp':'WheelDown');return}if(!started||menu||editing||resOn)return;{const w=e.deltaY<0?'WheelUp':'WheelDown';keys[w]=1;clearTimeout(keys._wt);keys._wt=setTimeout(()=>{keys.WheelUp=0;keys.WheelDown=0},140);actKey(w)}},{passive:false,capture:true});
 addEventListener('auxclick',e=>{if(e.button>0)e.preventDefault()});addEventListener('mouseup',e=>{if(e.button>0)e.preventDefault()},true);addEventListener('pointerdown',e=>{if(e.button>2)e.preventDefault()},true);addEventListener('blur',()=>{for(const k in keys)if(/^Mouse\d+$/.test(k))keys[k]=0});
 addEventListener('keydown',e=>{
@@ -3292,7 +3295,7 @@ try{layout()}catch(_){}
 <script>
 /* ---------- Eine Versionsnummer für Ladebildschirm + Spiel; Hauptmenü immer mit Neon-Arena-Hintergrund ---------- */
 (function(){try{
-const VER='v199';
+const VER='v201';
 const sv=()=>{for(const id of ['ver','ldV']){const e=document.getElementById(id);if(e&&e.textContent!==VER)e.textContent=VER}};
 sv();setInterval(sv,2000);
 const inHome=()=>!!menu&&!started&&!lobbyOn&&!resOn;
@@ -3905,5 +3908,20 @@ function draw(){try{
 const _ui=accUI;accUI=function(){const r=_ui.apply(this,arguments);try{draw()}catch(_){}return r};
 setInterval(()=>{try{const t=$$('t11')||$$('acFr');if(t&&!t.hidden)draw()}catch(_){}},1500);
 }catch(e){console.error('v171',e)}})();
+</script>
+<script>
+/* v200: SPIELEN in den Einstellungen öffnet dasselbe Spiel-Menü wie in der Lobby */
+(function(){try{
+var go=document.getElementById('go');if(!go||!go.onclick)return;
+var og=go.onclick;
+go.onclick=function(){
+ try{
+  if(!window.__fol&&!window.__goViaHome&&panelOpen&&!started&&menu&&!editing&&!lobbyOn){
+   var hp=document.getElementById('hPlay');
+   if(hp&&hp.onclick){window.__goViaHome=1;try{openHome();hp.onclick()}finally{window.__goViaHome=0}return}
+  }
+ }catch(e){console.error('go-home',e)}
+ return og.apply(this,arguments)};
+}catch(e){console.error('v200',e)}})();
 </script>
 </body></html>
